@@ -32,7 +32,6 @@ const studentVerificationSchema = new Schema(
   {
     userId: { type: ObjectId, ref: "User", required: true, index: true },
     verifiedBy: { type: ObjectId, ref: "User", default: null },
-    schoolEmail: { type: String, default: "", lowercase: true, trim: true },
     proofUrl: { type: String, default: "" },
     verifStatus: { type: String, enum: ["pending", "approved", "rejected"], default: "pending" },
     remarks: { type: String, default: "" },

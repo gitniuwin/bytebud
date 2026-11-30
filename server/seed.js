@@ -189,17 +189,17 @@ try {
 
   /* ---------- student verifications ---------- */
   const verifications = {};
-  verifications.juan = await upsert(StudentVerification, { userId: buyers.juan._id, schoolEmail: "juan.delacruz@cmu.edu.ph" }, {
-    userId: buyers.juan._id, verifiedBy: staff._id, schoolEmail: "juan.delacruz@cmu.edu.ph", proofUrl: PROOF_PNG,
-    verifStatus: "approved", remarks: "Enrolment certificate matches the school email.",
+  verifications.juan = await upsert(StudentVerification, { userId: buyers.juan._id }, {
+    userId: buyers.juan._id, verifiedBy: staff._id, proofUrl: PROOF_PNG,
+    verifStatus: "approved", remarks: "Certificate of Registration is valid and matches the student.",
     submittedAt: daysAgo(60), verifiedAt: daysAgo(59), expiresAt: new Date("2027-06-30T00:00:00.000Z"),
   });
-  verifications.maria = await upsert(StudentVerification, { userId: buyers.maria._id, schoolEmail: "maria.santos@ustp.edu.ph" }, {
-    userId: buyers.maria._id, verifiedBy: null, schoolEmail: "maria.santos@ustp.edu.ph", proofUrl: PROOF_PNG,
+  verifications.maria = await upsert(StudentVerification, { userId: buyers.maria._id }, {
+    userId: buyers.maria._id, verifiedBy: null, proofUrl: PROOF_PNG,
     verifStatus: "pending", remarks: "", submittedAt: daysAgo(1), verifiedAt: null, expiresAt: null,
   });
-  verifications.pedro = await upsert(StudentVerification, { userId: buyers.pedro._id, schoolEmail: "pedro.reyes@xu.edu.ph" }, {
-    userId: buyers.pedro._id, verifiedBy: admin._id, schoolEmail: "pedro.reyes@xu.edu.ph", proofUrl: PROOF_PNG,
+  verifications.pedro = await upsert(StudentVerification, { userId: buyers.pedro._id }, {
+    userId: buyers.pedro._id, verifiedBy: admin._id, proofUrl: PROOF_PNG,
     verifStatus: "rejected", remarks: "Proof image is unreadable. Please upload a clear copy.",
     submittedAt: daysAgo(20), verifiedAt: daysAgo(19), expiresAt: null,
   });

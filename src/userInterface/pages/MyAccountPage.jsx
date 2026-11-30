@@ -18,7 +18,7 @@ import "./MyAccountPage.css";
  *   onTabChange={(tab) => {}}              // keep ?tab= in the URL if you want
  *   onFileClaim={async ({ warrantyId, claimType, description }) => ({ claimNo })}
  *   onRequestReturn={async ({ orderId, returnUnitId, reason }) => {}}
- *   onSubmitProof={async ({ schoolEmail, file }) => ({ verificationId, proofUrl })}
+ *   onSubmitProof={async ({ file }) => ({ verificationId, proofUrl })}
  *   onSaveProfile={async ({ fullName, phone }) => {}}
  *   onChangePassword={async ({ currentPassword, newPassword }) => {}}
  *   onNavigate={(href) => navigate(href)}
@@ -554,7 +554,6 @@ function VerificationTab({ status: { key, sorted, shown }, now, onSubmit }) {
                 <li key={r.verificationId || i} className="ma-history-row">
                   <div>
                     <strong>{r.submittedAt ? `Sent ${formatDate(r.submittedAt)}` : "Record"}</strong>
-                    {r.schoolEmail && <span className="ma-muted">{r.schoolEmail}</span>}
                   </div>
                   <div className="ma-history-side">
                     <StatusChip tone={s.tone}>{s.label}</StatusChip>
@@ -986,7 +985,7 @@ export default function MyAccountPage({
  * - [File a claim] adds to Warranties.claims[] (claimStatus = filed, filedAt). Disabled once endDate has passed.
  * - [Request return] adds to Orders.returns[] (returnStatus = requested, requestedAt); shown only until orderItems[].returnDeadline,
  *   and only if that unit has no return request yet.
- * - [Submit proof] ALWAYS creates a new Student_Verifications record (userId, schoolEmail, proofUrl, verifStatus = pending, submittedAt).
+ * - [Submit proof] ALWAYS creates a new Student_Verifications record (userId, proofUrl, verifStatus = pending, submittedAt).
  *   It is hidden while a record is pending, and available when the latest record is rejected or expired (or there is none).
  *   "Expired" is derived from expiresAt; it is not stored.
  * - Profile edits Users.fullName and phone, and passwordHash on a password change. Email is read-only.

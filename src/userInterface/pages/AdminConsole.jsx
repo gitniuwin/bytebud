@@ -42,7 +42,7 @@ const searchPlaceholders = {
 const labels = {
   orderStatus: "Order status",
   orderNo: "Order", fullName: "Name", email: "Email", phone: "Phone", role: "Role", isActive: "Active",
-  verifStatus: "Status", schoolEmail: "School email", expiresAt: "Expires", companyName: "Supplier", sourceType: "Source",
+  verifStatus: "Status", expiresAt: "Expires", companyName: "Supplier", sourceType: "Source",
   invoiceNo: "Invoice", totalCost: "Total cost", acqStatus: "Status", serialNumber: "Serial number",
   unitStatus: "Status", conditionGrade: "Grade", brand: "Brand", modelName: "Model", courseCode: "Code",
   courseName: "Course", action: "Action", targetCollection: "Collection", targetId: "Record", logCreatedAt: "When",
@@ -214,7 +214,7 @@ function RecordsTable({ title, collection, view = "", rows, warranties = [], use
     const searchable = collection === "orders"
       ? [row.orderNo, row.orderStatus, row.payment?.reference, relatedUser?.fullName, relatedUser?.email, relatedUser?.phone]
       : collection === "student_verifications"
-        ? [relatedUser?.fullName, relatedUser?.email, row.schoolEmail, row.verifStatus, row.remarks]
+        ? [relatedUser?.fullName, relatedUser?.email, row.verifStatus, row.remarks]
         : collection === "users"
           ? [row.fullName, row.email, row.phone, row.role, row.isActive ? "active" : "inactive"]
           : collection === "audit_logs"
